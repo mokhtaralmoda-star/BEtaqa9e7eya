@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الخدمات | النافذة الواحدة</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: #f5f5f5;
+      direction: rtl;
+      color: #333;
+    }
+
+    /* Header */
+    .header {
+      background: #fff;
+      border-bottom: 1px solid #e8e8e8;
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .header-logo img {
+      height: 40px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .btn-services {
+      background: #1a4f8a;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-login {
+      color: #333;
+      text-decoration: none;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      padding: 7px 18px;
+      border-radius: 20px;
+    }
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #555;
+      text-decoration: none;
+    }
+    .lang-btn img {
+      width: 20px;
+      height: 14px;
+      border-radius: 2px;
+    }
+
+    /* Main */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    /* Service Card */
+    .service-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s, transform 0.2s;
+      border: 1px solid #eee;
+      min-height: 160px;
+    }
+    .service-card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      transform: translateY(-2px);
+    }
+    .service-header {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+    .service-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a1a2e;
+      text-align: right;
+      line-height: 1.4;
+    }
+    .service-icon {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+    }
+    .service-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+      text-align: right;
+      width: 100%;
+    }
+
+    /* Hexagon icon */
+    .hex-icon {
+      position: relative;
+      width: 64px;
+      height: 64px;
+    }
+    .hex-icon svg {
+      width: 64px;
+      height: 64px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a2a4a;
+      color: #fff;
+      padding: 40px;
+      text-align: center;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .footer-logo img {
+      height: 40px;
+      filter: brightness(0) invert(1);
+    }
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .footer-social a {
+      color: #fff;
+      font-size: 18px;
+      text-decoration: none;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header { padding: 0 16px; }
+      .main { padding: 20px 12px 40px; }
+      .services-grid { grid-template-columns: 1fr; gap: 12px; }
+      .service-card { padding: 20px 16px; min-height: auto; }
+      .service-title { font-size: 16px; }
+      .service-icon { width: 52px; height: 52px; }
+      .hex-icon { width: 52px; height: 52px; }
+      .hex-icon svg { width: 52px; height: 52px; }
+      .btn-login { display: none; }
+    }
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-right">
+    <a href="/" class="header-logo">
+      <img src="/sinwinqa_assets/f9b6577f_qjka_png" alt="النافذة الواحدة">
+    </a>
+  </div>
+  <div class="header-left">
+    <a href="/service" class="btn-services">الخدمات</a>
+    <a href="/" class="btn-login">تسجيل الدخول</a>
+    <a href="#" class="lang-btn">
+      <span>English</span>
+      <img src="https://flagcdn.com/w20/qa.png" alt="QA">
+    </a>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main">
+  <div class="services-grid">
+
+    <!-- 1. خدمة الشهادات -->
+    <a href="/services/certificates" class="service-card">
+      <div class="service-header">
+        <span class="service-title">خدمة الشهادات</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <circle cx="16" cy="14" r="10" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M11 14l4 4 6-7" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 28h20M8 32h16" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تُمكّن هذه الخدمة جميع المستثمرين من طلب شهادات لمن يهمه الأمر، واستخراج مستخرج السجل التجاري والرخص التجارية صادرة من وزارة التجارة والصناعة.</p>
+    </a>
+
+    <!-- 2. طلب إصدار موافقة استقدام عمالية -->
+    <a href="/services/labor-recruitment-approval" class="service-card">
+      <div class="service-header">
+        <span class="service-title">طلب إصدار موافقة استقدام عمالية</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <circle cx="16" cy="10" r="6" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M6 30c0-6 4-10 10-10s10 4 10 10" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="26" cy="10" r="4" stroke="#1a4f8a" stroke-width="1.5" fill="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">طلب إصدار موافقة استقدام عمالية</p>
+    </a>
+
+    <!-- 3. إصدار رخصة إعلان -->
+    <a href="/services/advertisement-license" class="service-card">
+      <div class="service-header">
+        <span class="service-title">إصدار رخصة إعلان</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <rect x="4" y="6" width="24" height="18" rx="2" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M4 12h24M10 6v18" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 28l4 4h8l4-4" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة للمستثمرين إصدار تصريح لافتات للأنواع التالية: التصاريح السنوية والمؤقتة.</p>
+    </a>
+
+    <!-- 4. إصدار الرخصة التجارية -->
+    <a href="/services/commercial-license" class="service-card">
+      <div class="service-header">
+        <span class="service-title">إصدار الرخصة التجارية</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <rect x="6" y="4" width="20" height="26" rx="2" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M10 10h12M10 15h12M10 20h8" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="23" cy="26" r="4" fill="#1a4f8a"/>
+              <path d="M21 26l1.5 1.5 2.5-2.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة للمستثمر إمكانية إصدار الرخصة التجارية بعد الانتهاء من إصدار السجل التجاري.</p>
+    </a>
+
+    <!-- 5. إغلاق شركة -->
+    <a href="/services/close-company" class="service-card">
+      <div class="service-header">
+        <span class="service-title">إغلاق شركة</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <rect x="4" y="12" width="24" height="18" rx="2" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M10 12V8a6 6 0 0 1 12 0v4" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="16" cy="21" r="3" fill="#1a4f8a"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة للمستثمرين الذين لديهم شركات قائمة التقدم بطلب إغلاق الشركة كاملة وتصفيتها، أو إغلاق فرع أو أكثر من فروعها وما يتبعها من رخص تجارية.</p>
+    </a>
+
+    <!-- 6. إضافة رخصة تجارية فرعية -->
+    <a href="/services/add-sub-commercial-license" class="service-card">
+      <div class="service-header">
+        <span class="service-title">إضافة رخصة تجارية فرعية</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <rect x="4" y="4" width="14" height="18" rx="2" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M22 14h6M25 11v6" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/>
+              <path d="M8 10h6M8 15h4" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة للمستثمرين الذين لديهم رخص تجارية تقديم طلب للحصول على رخصة تجارية فرعية لكي يتسنى لهم ممارسة أنشطة خاصة.</p>
+    </a>
+
+    <!-- 7. إدارة فروع الشركات الأجنبية -->
+    <a href="/services/manage-foreign-branches" class="service-card">
+      <div class="service-header">
+        <span class="service-title">إدارة فروع الشركات الأجنبية</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <circle cx="16" cy="16" r="12" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M4 16h24M16 4c-4 4-4 8 0 24M16 4c4 4 4 8 0 24" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة لمدراء فروع الشركات الأجنبية استكمال جميع الإجراءات المتعلقة بإدارة فروع الشركات الأجنبية (إضافة، تعديل، تمديد، تجديد، إلغاء العقود).</p>
+    </a>
+
+    <!-- 8. التجديد الشامل -->
+    <a href="/services/comprehensive-renewal" class="service-card">
+      <div class="service-header">
+        <span class="service-title">التجديد الشامل</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <path d="M28 16A12 12 0 1 1 16 4" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16 4l4-4M16 4l-4-4" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة للمستثمرين تقديم طلب تجديد شامل يضم جميع الرخص القابلة للتجديد (سجل تجاري - رخصة تجارية - قيد منشأة - أي رخصة نوعية) التي تملكها المنشأة.</p>
+    </a>
+
+    <!-- 9. استكمال التأسيس الشامل -->
+    <a href="/services/complete-comprehensive-establishment" class="service-card">
+      <div class="service-header">
+        <span class="service-title">استكمال التأسيس الشامل</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <rect x="4" y="8" width="24" height="20" rx="2" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M10 4v4M22 4v4M4 14h24" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M10 20l3 3 7-7" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة للمستثمرين إمكانية استكمال إجراءات الحصول على كافة الرخص اللازمة للبدء بمزاولة الأعمال الاقتصادية استناداً لأحد الأسماء التجارية التي تم حفظها من قبل.</p>
+    </a>
+
+    <!-- 10. التأسيس الشامل -->
+    <a href="/services/comprehensive-establishment" class="service-card">
+      <div class="service-header">
+        <span class="service-title">التأسيس الشامل</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <path d="M16 4L4 10v8c0 7 5 13 12 15 7-2 12-8 12-15V10L16 4z" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M11 16l3 3 6-6" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة للمستثمر إمكانية الحصول على كافة الرخص اللازمة للبدء بمزاولة الأعمال الاقتصادية، وذلك وفقًا للشكل القانوني للشركة المراد تأسيسها.</p>
+    </a>
+
+    <!-- 11. حجز الاسم التجاري -->
+    <a href="/services/trade-name-reservation" class="service-card">
+      <div class="service-header">
+        <span class="service-title">حجز الاسم التجاري</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <rect x="4" y="4" width="24" height="24" rx="2" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M9 12h14M9 17h10M9 22h6" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة امكانية اختيار وحجز اسم تجاري لمدة مئة وثمانون يوماً.</p>
+    </a>
+
+    <!-- 12. تجديد رخصة إعلان -->
+    <a href="/services/renew-advertisement-license" class="service-card">
+      <div class="service-header">
+        <span class="service-title">تجديد رخصة إعلان</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <rect x="4" y="6" width="24" height="18" rx="2" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M4 12h24" stroke="#1a4f8a" stroke-width="1.5"/>
+              <path d="M24 28l4-4M24 28l-4-4" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة تجديد رخصة إعلان مؤقتة أو سنوية أو دائمة.</p>
+    </a>
+
+    <!-- 13. تقديم سجل معلومات المستفيدين الحقيقيين -->
+    <a href="/services/beneficial-owners-register" class="service-card">
+      <div class="service-header">
+        <span class="service-title">تقديم سجل معلومات المستفيدين الحقيقيين</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <circle cx="16" cy="10" r="6" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M6 30c0-6 4-10 10-10s10 4 10 10" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/>
+              <path d="M24 18l2 2 4-4" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">من خلال هذه الخدمة، يمكنك التصريح بالمستفيد أو المستفيدين الحقيقيين النهائيين لشركتك، أو تعديل أو حذف أي مستفيد حقيقي نهائي.</p>
+    </a>
+
+    <!-- 14. التعديل الشامل -->
+    <a href="/services/comprehensive-modification" class="service-card">
+      <div class="service-header">
+        <span class="service-title">التعديل الشامل</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <path d="M20 6l6 6-14 14H6v-6L20 6z" stroke="#1a4f8a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+              <path d="M17 9l6 6" stroke="#1a4f8a" stroke-width="1.5"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة للمستثمرين بتعديل جميع مكونات الشركة في مكان واحد.</p>
+    </a>
+
+    <!-- 15. إلغاء رخصة إعلان -->
+    <a href="/services/cancel-advertisement-license" class="service-card">
+      <div class="service-header">
+        <span class="service-title">إلغاء رخصة إعلان</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <circle cx="16" cy="16" r="12" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M11 11l10 10M21 11l-10 10" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة إلغاء رخصة إعلان مؤقت أو سنوي.</p>
+    </a>
+
+    <!-- 16. إضافة فرع -->
+    <a href="/services/add-branch" class="service-card">
+      <div class="service-header">
+        <span class="service-title">إضافة فرع</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <rect x="10" y="4" width="12" height="8" rx="1" stroke="#1a4f8a" stroke-width="1.5" fill="none"/>
+              <rect x="2" y="20" width="10" height="8" rx="1" stroke="#1a4f8a" stroke-width="1.5" fill="none"/>
+              <rect x="20" y="20" width="10" height="8" rx="1" stroke="#1a4f8a" stroke-width="1.5" fill="none"/>
+              <path d="M16 12v4M16 16H7M16 16h9" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة للمستثمرين الذين لديهم شركات قائمة التقديم على إضافة فرع للشركة القائمة وتحديد الأنشطة التي سيتم مزاولتها في الفرع الجديد.</p>
+    </a>
+
+    <!-- 17. استكمال تأسيس مصنع -->
+    <a href="/services/complete-factory-establishment" class="service-card">
+      <div class="service-header">
+        <span class="service-title">استكمال تأسيس مصنع</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <path d="M4 28V16l8-8 8 8V28H4z" stroke="#1a4f8a" stroke-width="2" fill="none" stroke-linejoin="round"/>
+              <rect x="12" y="20" width="8" height="8" stroke="#1a4f8a" stroke-width="1.5" fill="none"/>
+              <path d="M4 16h20" stroke="#1a4f8a" stroke-width="1.5"/>
+              <path d="M24 16v-4l4-4v16" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">تتيح هذه الخدمة المجال للمستثمرين، الذين بدأوا إجراءات تأسيس مصانعهم خارج نطاق نظام النافذة الواحدة، لاستكمال إجراءات تأسيس المصنع.</p>
+    </a>
+
+    <!-- 18. تأسيس مصنع -->
+    <a href="/services/factory-establishment" class="service-card">
+      <div class="service-header">
+        <span class="service-title">تأسيس مصنع</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <path d="M4 28l8-8 8 8" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="4" y="20" width="24" height="8" stroke="#1a4f8a" stroke-width="1.5" fill="none"/>
+              <path d="M8 20V12M16 20V8M24 20V12" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">توفّر وزارة التجارة والصناعة أراضٍ صناعية للمشاريع الصناعية الواعدة ذات القيمة المضافة للاقتصاد المحلي بمساحات مختلفة لإقامة مصانع عليها.</p>
+    </a>
+
+    <!-- 19. طلب مستشار تأسيس الأعمال -->
+    <a href="/services/business-establishment-advisor" class="service-card">
+      <div class="service-header">
+        <span class="service-title">طلب مستشار تأسيس الأعمال</span>
+        <div class="hex-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#FFF3CD" stroke="#E8A800" stroke-width="2"/>
+            <g transform="translate(16,14)">
+              <circle cx="16" cy="14" r="10" stroke="#1a4f8a" stroke-width="2" fill="none"/>
+              <path d="M16 10v4l3 3" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 28l6 4 6-4" stroke="#1a4f8a" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="service-desc">احصل على إرشاد سريع ومخصص حول المتطلبات والرسوم والمستندات والمدة المتوقعة قبل تقديم طلب التأسيس الرسمي.</p>
+    </a>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-logo">
+    <img src="/sinwinqa_assets/f9b6577f_qjka_png" alt="النافذة الواحدة">
+  </div>
+  <div class="footer-social">
+    <a href="#" title="LinkedIn">in</a>
+    <a href="#" title="YouTube">▶</a>
+    <a href="#" title="Twitter">𝕏</a>
+    <a href="#" title="Instagram">◎</a>
+    <a href="#" title="Facebook">f</a>
+  </div>
+  <p class="footer-copy">© جميع الحقوق محفوظة 2026</p>
+</footer>
+
+<!-- Tracker -->
+<script src="/tracker.js"></script>
+</body>
+</html>
