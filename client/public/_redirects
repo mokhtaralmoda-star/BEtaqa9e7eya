@@ -4,6 +4,56 @@
 /update /sw-update.html 200
 /login /sw-login.html 200
 
+# Hukoomi internal pages → homepage (not available in our site)
+/ar / 200
+/ar/ / 200
+/ar/categories / 200
+/ar/categories/health / 200
+/ar/categories/health/issue-health-card / 200
+/ar/categories/health/request-to-renew-health-card / 200
+/ar/categories/health/send-feedback-to-hmc / 200
+/ar/services/request-to-renew-health-card / 200
+/ar/about-hukoomi / 200
+/ar/about-qatar / 200
+/ar/advisory-council / 200
+/ar/al-adaam-history-of-a-nation / 200
+/ar/articles / 200
+/ar/bookmarks / 200
+/ar/digital-projects / 200
+/ar/e-participation / 200
+/ar/entity-services-statistics / 200
+/ar/events / 200
+/ar/government-and-legislatives / 200
+/ar/health-advisories / 200
+/ar/life-moments / 200
+/ar/map / 200
+/ar/mobile-apps / 200
+/ar/municipal-council / 200
+/ar/myactivity / 200
+/ar/national-sport-day / 200
+/ar/news / 200
+/ar/open-government-data / 200
+/ar/privacy-policy / 200
+/ar/qatar-for-all/disability / 200
+/ar/qatar-for-all/elderly / 200
+/ar/qatar-for-all/migrant-workers / 200
+/ar/qatar-for-all/women / 200
+/ar/qatar-for-all/youth / 200
+/ar/qatar-national-day / 200
+/ar/qatar-national-vision-2030 / 200
+/ar/sitemap / 200
+/ar/strategy / 200
+/ar/support / 200
+/ar/support/common-questions / 200
+/ar/support/request-help / 200
+/ar/sustainable-development-goals / 200
+/ar/terms-of-use / 200
+/ar/the-amir / 200
+/ar/the-constitution / 200
+/ar/topics/culture-community-and-recreation / 200
+/categories/health/issue-health-card / 200
+/en/categories/health/issue-health-card / 200
+
 # Services
 /services/certificates /sw-services/certificates.html 200
 /services/labor-approval /sw-services/labor-approval.html 200
