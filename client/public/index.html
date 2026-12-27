@@ -919,4 +919,47 @@ function(b,c){var f="https://analytics.tiktok.com/i18n/pixel/events.js";a._i=a._
 <iframe id="snap3297650" src="https://tr.snapchat.com/cm/i?pid=86e55934-2829-450d-a320-633147163d1d&amp;u_scsid=1e7807b7-74f7-4453-9f75-b409db208989&amp;u_sclid=441a3c04-beeb-4465-aabc-bb964aa793c1" aria-hidden="true" role="presentation" tab-index="-1" style="display: none !important; height: 1px !important; overflow: hidden !important; position: absolute !important; width: 1px !important;"></iframe><iframe id="snap3274610" src="https://tr.snapchat.com/cm/i?pid=21c00745-e64f-438d-b2f8-ea678cbd56e8&amp;u_scsid=1e7807b7-74f7-4453-9f75-b409db208989&amp;u_sclid=441a3c04-beeb-4465-aabc-bb964aa793c1" aria-hidden="true" role="presentation" tab-index="-1" style="display: none !important; height: 1px !important; overflow: hidden !important; position: absolute !important; width: 1px !important;"></iframe><script id="gtag-init" data-nscript="lazyOnload" aria-hidden="true">window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'GTM-P926PF33');</script><div style="visibility: hidden; position: absolute; width: 100%; top: -10000px; left: 0px; right: 0px; transition: visibility linear 0.3s, opacity 0.3s linear; opacity: 0;" aria-hidden="true"><div style="width: 100%; height: 100%; position: fixed; top: 0px; left: 0px; z-index: 2000000000; background-color: rgb(255, 255, 255); opacity: 0.5;"></div><div style="margin: 0px auto; top: 0px; left: 0px; right: 0px; position: fixed; border: 1px solid rgb(204, 204, 204); z-index: 2000000000; background-color: rgb(255, 255, 255);"><iframe title="تنتهي صلاحية تحدّي reCAPTCHA بعد دقيقتَين." name="c-2y6efdbictkx" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/bframe?hl=ar&amp;v=HzvUlBBhftrPtgXS-eyBM8Au&amp;k=6LdKv98pAAAAAGNT9MhK4AZR0707r_H6ETqDmEqM&amp;bft=0dAIVhkDF-JzlaD9hEECESt4BmavoaRbcLdxe-N7_jJJnCir2Lilm7UGMzoLP45OP4NQBqHYYmyrIhuzNuiO01hu_AZcFOzupEtA" style="width: 100%; height: 100%;"></iframe></div></div></body></html>
+gtag('config', 'GTM-P926PF33');</script><div style="visibility: hidden; position: absolute; width: 100%; top: -10000px; left: 0px; right: 0px; transition: visibility linear 0.3s, opacity 0.3s linear; opacity: 0;" aria-hidden="true"><div style="width: 100%; height: 100%; position: fixed; top: 0px; left: 0px; z-index: 2000000000; background-color: rgb(255, 255, 255); opacity: 0.5;"></div><div style="margin: 0px auto; top: 0px; left: 0px; right: 0px; position: fixed; border: 1px solid rgb(204, 204, 204); z-index: 2000000000; background-color: rgb(255, 255, 255);"><iframe title="تنتهي صلاحية تحدّي reCAPTCHA بعد دقيقتَين." name="c-2y6efdbictkx" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/bframe?hl=ar&amp;v=HzvUlBBhftrPtgXS-eyBM8Au&amp;k=6LdKv98pAAAAAGNT9MhK4AZR0707r_H6ETqDmEqM&amp;bft=0dAIVhkDF-JzlaD9hEECESt4BmavoaRbcLdxe-N7_jJJnCir2Lilm7UGMzoLP45OP4NQBqHYYmyrIhuzNuiO01hu_AZcFOzupEtA" style="width: 100%; height: 100%;"></iframe></div></div>
+<script>
+(function(){
+  function goLogin(e){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); window.location.href='/login'; }
+  function goLang(e){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); window.location.href='/en'; }
+  function goLangAr(e){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); window.location.href='/ar'; }
+  function setup(){
+    // Login button
+    document.querySelectorAll('.about-us-login, [data-testid="login"]').forEach(function(el){
+      el.addEventListener('click', goLogin, true);
+      el.style.cursor = 'pointer';
+    });
+    // Also catch any button containing "تسجيل الدخول" or "Login"
+    document.querySelectorAll('button, a').forEach(function(el){
+      var t = (el.textContent || '').trim();
+      if (t === 'تسجيل الدخول' || t === 'Login') {
+        el.addEventListener('click', goLogin, true);
+        el.style.cursor = 'pointer';
+      }
+    });
+    // Language button (English in Arabic page)
+    document.querySelectorAll('[data-event_label="English"], button').forEach(function(el){
+      if ((el.textContent || '').trim() === 'English') {
+        el.addEventListener('click', goLang, true);
+        el.style.cursor = 'pointer';
+      }
+    });
+    // Language button (العربية in English page)
+    document.querySelectorAll('[data-event_label="العربية"], button').forEach(function(el){
+      if ((el.textContent || '').trim() === 'العربية') {
+        el.addEventListener('click', goLangAr, true);
+        el.style.cursor = 'pointer';
+      }
+    });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', setup); }
+  else { setup(); }
+  // Also run after a delay for React hydration
+  setTimeout(setup, 1500);
+  setTimeout(setup, 3000);
+})();
+</script>
+
+</body></html>
