@@ -1084,7 +1084,16 @@ gtag('config', 'GTM-P926PF33');</script><div style="visibility: hidden; position
     return d;
   }
 
+  function ensureStyle(){
+    if (document.getElementById('kenan-fees-noclamp')) return;
+    var st = document.createElement('style');
+    st.id = 'kenan-fees-noclamp';
+    st.textContent = '.ServiceDescHeroBanner-container--grid--subtitle{-webkit-line-clamp:unset !important;line-clamp:unset !important;overflow:visible !important;max-height:none !important;display:block !important;}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+
   function ensure(){
+    ensureStyle();
     var groups = document.querySelectorAll('.ServiceDescHeroBanner-container--ButtonGroup');
     if (!groups.length) return;
     groups.forEach(function(g){
@@ -1112,13 +1121,5 @@ gtag('config', 'GTM-P926PF33');</script><div style="visibility: hidden; position
 </script>
 
 
-<style id="kenan-fees-noclamp">
-.ServiceDescHeroBanner-container--grid--subtitle{
-  -webkit-line-clamp: unset !important;
-  line-clamp: unset !important;
-  overflow: visible !important;
-  max-height: none !important;
-  display: block !important;
-}
-</style>
+
 </body></html>
