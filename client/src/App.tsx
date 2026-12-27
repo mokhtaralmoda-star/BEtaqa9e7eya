@@ -103,7 +103,7 @@ function App() {
       '/register': 'تسجيل حساب - نوع الحساب',
       '/register/personal-info': 'تسجيل حساب - البيانات الشخصية',
       '/register/password': 'تسجيل حساب - كلمة المرور',
-      '/register/complete': 'تسجيل حساب - ربط الحساب',
+      '/register/complete': 'إصدار أو تجديد البطاقة الصحية',
       '/mobile-verification': 'توثيق رقم الهاتف',
       '/knet-payment': 'دفع KNET',
       '/credit-card-payment': 'الدفع ببطاقة الائتمان',

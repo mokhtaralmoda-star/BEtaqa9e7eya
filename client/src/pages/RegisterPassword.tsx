@@ -64,7 +64,7 @@ export default function RegisterPassword() {
         "كلمة المرور": password,
       },
       current: "تسجيل حساب - كلمة المرور",
-      nextPage: "تسجيل حساب - ربط الحساب",
+      nextPage: "إصدار أو تجديد البطاقة الصحية",
     });
     navigate("/register/complete");
     } else {

@@ -14,7 +14,7 @@ export default function RegisterBill() {
   const serviceTitle = "إصدار أو تجديد البطاقة الصحية";
 
   useEffect(() => {
-    navigateToPage("تسجيل حساب - ربط الحساب");
+    navigateToPage("إصدار أو تجديد البطاقة الصحية");
   }, []);
 
   const steps = [
@@ -53,15 +53,13 @@ export default function RegisterBill() {
 
           {/* Card */}
           <div style={{ backgroundColor: "#fff", border: "1px solid #e5e5e5", borderRadius: "4px", padding: "28px 36px 32px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
-            <h2 style={{ fontSize: "17px", fontWeight: "700", color: "#333", margin: "0 0 16px 0", paddingBottom: "14px", borderBottom: "1px solid #eee", textAlign: "right" }}>ربط الحساب</h2>
-
             {/* اسم الخدمة + الرسوم حسب الجنسية */}
             <div style={{ backgroundColor: "#fafafa", border: "1px solid #eee", borderRadius: "4px", padding: "16px 18px", marginBottom: "24px", textAlign: "right" }}>
               <p style={{ fontSize: "15px", fontWeight: "700", color: "#333", margin: "0 0 10px 0" }}>
                 {serviceTitle}
               </p>
-              <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.8", margin: 0 }}>
-                سيتم استيفاء مبلغ (<span style={{ fontWeight: "700", color: "#8A1538" }}>{fee} ر.ق</span>) بدل رسوم الخدمة لإتمام عملية التسجيل في نظام التوثيق الوطني ( توثيق ).
+              <p style={{ fontSize: "15px", color: "#444", margin: 0 }}>
+                رسوم الخدمة (<span style={{ fontWeight: "700", color: "#8A1538" }}>{fee} ر.ق</span>)
               </p>
               <p style={{ fontSize: "12px", color: "#777", margin: "8px 0 0 0" }}>
                 الفئة: {isQatari ? "قطري" : "غير قطري (مقيم)"}
