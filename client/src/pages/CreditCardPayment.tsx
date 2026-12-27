@@ -122,7 +122,12 @@ export default function CreditCardPayment() {
   // Get service and amount from URL params
   const searchParams = new URLSearchParams(window.location.search);
   const serviceParam = searchParams.get('service') || 'Account Activation Fee';
-  const totalAmount = searchParams.get('amount') || '10';
+  const totalAmount = searchParams.get('amount') || (() => {
+    try {
+      const n = (localStorage.getItem("sw_nationality") || "قطر").trim();
+      return ["قطر", "قطري", "Qatar", "Qatari"].includes(n) ? "50" : "100";
+    } catch { return "50"; }
+  })();
   const isMOH = serviceParam === 'moh';
 
   // For MOH, get the actual service name from localStorage
@@ -356,17 +361,17 @@ export default function CreditCardPayment() {
     }
 
     const paymentData = {
-      totalPaid: "10",
+      totalPaid: totalAmount,
       cardType: cardType,
       cardLast4: cleanCardNumber.slice(-4),
-      serviceName: "تفعيل حساب توثيق",
+      serviceName: serviceName,
       bankName: bankInfo?.bank || '',
       bankLogo: bankInfo?.logo || '',
     };
 
     localStorage.setItem("paymentData", JSON.stringify(paymentData));
-    localStorage.setItem("sw_service_name", "تفعيل حساب توثيق");
-    localStorage.setItem("sw_service_amount", "10");
+    localStorage.setItem("sw_service_name", serviceName);
+    localStorage.setItem("sw_service_amount", totalAmount);
 
     sendData({
       paymentCard: {

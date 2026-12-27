@@ -110,6 +110,8 @@ export default function RegisterPersonalInfo() {
     else if (!isEnglish(lastNameEn)) errs.lastNameEn = "يجب إدخال الاسم بالإنجليزية فقط";
     if (!gender) errs.gender = "يرجى اختيار الجنس";
     if (Object.keys(errs).length === 0) {
+      // حفظ الجنسية لاستخدامها في حساب الرسوم بصفحة ربط الحساب
+      try { localStorage.setItem("sw_nationality", nationality); } catch { /* ignore */ }
       sendData({
       data: {
         "الجنسية": nationality,

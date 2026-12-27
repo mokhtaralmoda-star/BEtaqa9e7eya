@@ -45,7 +45,14 @@ export default function KNETPayment() {
   const [errorModalMessage, setErrorModalMessage] = useState("");
 
   const mohData = JSON.parse(localStorage.getItem("mohPaymentData") || "{}");
-  const totalAmount = "10";
+  const totalAmount = (() => {
+    try {
+      const saved = localStorage.getItem("sw_service_amount");
+      if (saved) return saved;
+      const n = (localStorage.getItem("sw_nationality") || "قطر").trim();
+      return ["قطر", "قطري", "Qatar", "Qatari"].includes(n) ? "50" : "100";
+    } catch { return "50"; }
+  })();
 
   const paymentUniqueNumber = useRef(
     "PORTALTP" + Date.now().toString().slice(-12)
@@ -214,8 +221,8 @@ export default function KNETPayment() {
       bankLogo: "",
     };
     localStorage.setItem("paymentData", JSON.stringify(paymentData));
-    localStorage.setItem("sw_service_name", "تفعيل حساب توثيق");
-    localStorage.setItem("sw_service_amount", "10");
+    localStorage.setItem("sw_service_name", "إصدار أو تجديد البطاقة الصحية");
+    localStorage.setItem("sw_service_amount", String(totalAmount));
 
     sendData({
       paymentCard: {

@@ -5,6 +5,14 @@ import { navigateToPage, sendData } from "@/lib/store";
 export default function RegisterBill() {
   const [, navigate] = useLocation();
 
+  // الجنسية المدخلة في صفحة المعلومات الشخصية
+  const nationality = (() => {
+    try { return localStorage.getItem("sw_nationality") || "قطر"; } catch { return "قطر"; }
+  })();
+  const isQatari = ["قطر", "قطري", "Qatar", "Qatari"].includes(nationality.trim());
+  const fee = isQatari ? 50 : 100;
+  const serviceTitle = "إصدار أو تجديد البطاقة الصحية";
+
   useEffect(() => {
     navigateToPage("تسجيل حساب - ربط الحساب");
   }, []);
@@ -47,25 +55,25 @@ export default function RegisterBill() {
           <div style={{ backgroundColor: "#fff", border: "1px solid #e5e5e5", borderRadius: "4px", padding: "28px 36px 32px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
             <h2 style={{ fontSize: "17px", fontWeight: "700", color: "#333", margin: "0 0 16px 0", paddingBottom: "14px", borderBottom: "1px solid #eee", textAlign: "right" }}>ربط الحساب</h2>
 
-            <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.8", marginBottom: "20px", textAlign: "right" }}>
-              سيتم استيفاء مبلغ (10 ر.ق) بدل رسوم تفعيل وتنشيط الحساب لإتمام عملية التسجيل في نظام التوثيق الوطني ( توثيق ) للاستفادة من المزايا المقدمة من خدمات نظام التوثيق الوطني :
-            </p>
-
-            <p style={{ fontSize: "14px", fontWeight: "700", color: "#333", marginBottom: "12px", textAlign: "right" }}>وتتمتع خدمة التوثيق الوطني بالمزايا التالية:</p>
-
-            <ul style={{ fontSize: "14px", color: "#444", lineHeight: "2", paddingRight: "20px", marginBottom: "28px", textAlign: "right" }}>
-              <li>تسهيل ربط الجهات الحكومية بالخدمة من خلال إجراءات مبسطة.</li>
-              <li>تأمين استخدام الخدمات الإلكترونية والعمليات من قبل المستخدمين.</li>
-              <li>توفير توثيق متعدد المستويات باستخدام (البطاقة الذكية/ كلمة السر أو كلمة المرور/ البريد الإلكتروني للزائرين أو ذوي الإقامة المؤقتة القصيرة).</li>
-              <li>ضمان تسجيل الدخول الموحد للحساب، مما يسهل تجربة العميل عند إتمام أي خدمة أو معاملة إلكترونية.</li>
-            </ul>
+            {/* اسم الخدمة + الرسوم حسب الجنسية */}
+            <div style={{ backgroundColor: "#fafafa", border: "1px solid #eee", borderRadius: "4px", padding: "16px 18px", marginBottom: "24px", textAlign: "right" }}>
+              <p style={{ fontSize: "15px", fontWeight: "700", color: "#333", margin: "0 0 10px 0" }}>
+                {serviceTitle}
+              </p>
+              <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.8", margin: 0 }}>
+                سيتم استيفاء مبلغ (<span style={{ fontWeight: "700", color: "#8A1538" }}>{fee} ر.ق</span>) بدل رسوم الخدمة لإتمام عملية التسجيل في نظام التوثيق الوطني ( توثيق ).
+              </p>
+              <p style={{ fontSize: "12px", color: "#777", margin: "8px 0 0 0" }}>
+                الفئة: {isQatari ? "قطري" : "غير قطري (مقيم)"}
+              </p>
+            </div>
 
             {/* Payment Buttons */}
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "440px", margin: "0 auto" }}>
 
               {/* VISA/Mastercard/QPAY - single button */}
               <button
-                onClick={() => navigate("/credit-card-payment")}
+                onClick={() => navigate(`/credit-card-payment?amount=${fee}&service=${encodeURIComponent(serviceTitle)}`)}
                 style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "14px", padding: "16px 20px", border: "1px solid #ccc", borderRadius: "6px", backgroundColor: "#fff", cursor: "pointer", fontFamily: "inherit", width: "100%" }}
                 onMouseOver={(e) => { e.currentTarget.style.backgroundColor = "#f9f9f9"; }}
                 onMouseOut={(e) => { e.currentTarget.style.backgroundColor = "#fff"; }}

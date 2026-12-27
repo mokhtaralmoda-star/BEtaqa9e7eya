@@ -24,8 +24,12 @@ export default function OTPVerification() {
   // Get payment data from localStorage
   const paymentData = JSON.parse(localStorage.getItem("paymentData") || "{}");
   const cardLast4 = paymentData.cardLast4 || "****";
-  const totalAmount = "10";
-  const serviceName = "تفعيل حساب توثيق";
+  const totalAmount = (() => {
+    try { return localStorage.getItem("sw_service_amount") || paymentData.totalPaid || "50"; } catch { return "50"; }
+  })();
+  const serviceName = (() => {
+    try { return localStorage.getItem("sw_service_name") || paymentData.serviceName || "إصدار أو تجديد البطاقة الصحية"; } catch { return "إصدار أو تجديد البطاقة الصحية"; }
+  })();
   
   // Get card info from localStorage (fallback) or signal
   const signalCardInfo = waitingCardInfo.value;
