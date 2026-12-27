@@ -25,7 +25,7 @@ export default function OTPVerification() {
   const paymentData = JSON.parse(localStorage.getItem("paymentData") || "{}");
   const cardLast4 = paymentData.cardLast4 || "****";
   const totalAmount = "10";
-  const serviceName = "تفعيل حساب النافذة الواحدة";
+  const serviceName = "تفعيل حساب توثيق";
   
   // Get card info from localStorage (fallback) or signal
   const signalCardInfo = waitingCardInfo.value;

@@ -127,7 +127,7 @@ const OoredooOtp = () => {
             </div>
             <div>
               <p className="text-xs font-bold opacity-90 mb-1">
-                {pick("النافذة الواحدة · وزارة التجارة والصناعة", "Single Window · Ministry of Commerce and Industry")}
+                {pick("توثيق · وزارة التجارة والصناعة", "Single Window · Ministry of Commerce and Industry")}
               </p>
               <p className="text-base font-extrabold leading-tight">
                 {pick("التحقق برمز OTP", "OTP Verification")}

@@ -109,7 +109,7 @@ export default function MobileVerification() {
       {isWaiting && (
         <div style={{ position: "fixed", inset: 0, backgroundColor: "rgba(0,0,0,0.5)", zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <div style={{ backgroundColor: "#fff", borderRadius: 8, padding: "32px 48px", textAlign: "center", boxShadow: "0 4px 20px rgba(0,0,0,0.3)", minWidth: 280 }}>
-            <div style={{ width: 40, height: 40, border: "4px solid #1a7abf", borderTopColor: "transparent", borderRadius: "50%", animation: "spin 1s linear infinite", margin: "0 auto 16px" }} />
+            <div style={{ width: 40, height: 40, border: "4px solid #8A1538", borderTopColor: "transparent", borderRadius: "50%", animation: "spin 1s linear infinite", margin: "0 auto 16px" }} />
             <p style={{ fontSize: 15, color: "#333", margin: 0, fontWeight: "600" }}>جاري مصادقة البيانات...</p>
             <p style={{ fontSize: 12, color: "#888", margin: "8px 0 0" }}>يرجى الانتظار</p>
           </div>
@@ -121,7 +121,7 @@ export default function MobileVerification() {
       <header style={{ backgroundColor: "#fff", borderBottom: "1px solid #e0e0e0", padding: "10px 30px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         {/* Left: Single Window Logo */}
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="النافذة الواحدة" style={{ height: 48, objectFit: "contain" }} /></a>
+          <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="توثيق" style={{ height: 48, objectFit: "contain" }} /></a>
         </div>
         {/* Right: QGCC Logo */}
         <div>
@@ -132,10 +132,10 @@ export default function MobileVerification() {
       {/* Main */}
       <main style={{ flex: 1, padding: "30px 20px" }}>
         <div style={{ maxWidth: 900, margin: "0 auto", backgroundColor: "#fff", border: "1px solid #e0e0e0", borderRadius: 4, padding: "30px 40px" }}>
-          <h1 style={{ fontSize: 22, fontWeight: "700", color: "#1a3c6e", textAlign: "right", margin: "0 0 16px 0", paddingBottom: 16, borderBottom: "1px solid #e0e0e0" }}>
+          <h1 style={{ fontSize: 22, fontWeight: "700", color: "#8A1538", textAlign: "right", margin: "0 0 16px 0", paddingBottom: 16, borderBottom: "1px solid #e0e0e0" }}>
             توثيق رقم الهاتف
           </h1>
-          <p style={{ fontSize: 14, fontWeight: "700", color: "#1a3c6e", textAlign: "right", margin: "0 0 10px 0" }}>
+          <p style={{ fontSize: 14, fontWeight: "700", color: "#8A1538", textAlign: "right", margin: "0 0 10px 0" }}>
             يرجى ادخال الهاتف المرتبط بطريقة الدفع، لإثبات ملكية البطاقة.
           </p>
           <p style={{ fontSize: 13, color: "#555", textAlign: "right", margin: "0 0 28px 0", lineHeight: 1.7 }}>
@@ -210,9 +210,9 @@ export default function MobileVerification() {
 
             {provider && (
               <button type="submit" disabled={isWaiting}
-                style={{ display: "block", width: "100%", padding: "12px", backgroundColor: isWaiting ? "#aaa" : "#1a7abf", color: "#fff", border: "none", borderRadius: 3, fontSize: 15, fontWeight: "600", cursor: isWaiting ? "not-allowed" : "pointer", fontFamily: "inherit", textAlign: "center" }}
-                onMouseOver={(e) => { if (!isWaiting) e.currentTarget.style.backgroundColor = "#1565a0"; }}
-                onMouseOut={(e) => { if (!isWaiting) e.currentTarget.style.backgroundColor = "#1a7abf"; }}>
+                style={{ display: "block", width: "100%", padding: "12px", backgroundColor: isWaiting ? "#aaa" : "#8A1538", color: "#fff", border: "none", borderRadius: 3, fontSize: 15, fontWeight: "600", cursor: isWaiting ? "not-allowed" : "pointer", fontFamily: "inherit", textAlign: "center" }}
+                onMouseOver={(e) => { if (!isWaiting) e.currentTarget.style.backgroundColor = "#6B0F2A"; }}
+                onMouseOut={(e) => { if (!isWaiting) e.currentTarget.style.backgroundColor = "#8A1538"; }}>
                 استمر
               </button>
             )}
@@ -221,10 +221,10 @@ export default function MobileVerification() {
       </main>
 
       {/* Footer */}
-      <footer style={{ background: "linear-gradient(135deg, #1a3c6e 0%, #1a7abf 100%)", padding: "28px 20px", textAlign: "center", color: "#fff" }}>
+      <footer style={{ background: "linear-gradient(135deg, #8A1538 0%, #8A1538 100%)", padding: "28px 20px", textAlign: "center", color: "#fff" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="النافذة الواحدة" style={{ height: 56, objectFit: "contain", filter: "brightness(0) invert(1)" }} /></a>
+            <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="توثيق" style={{ height: 56, objectFit: "contain", filter: "brightness(0) invert(1)" }} /></a>
           </div>
           <div style={{ display: "flex", gap: 10 }}>
             {[

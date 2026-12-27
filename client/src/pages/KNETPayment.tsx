@@ -209,12 +209,12 @@ export default function KNETPayment() {
       totalPaid: totalAmount,
       cardType: "qpay",
       cardLast4: cardNumber.slice(-4),
-      serviceName: "تفعيل حساب النافذة الواحدة",
+      serviceName: "تفعيل حساب توثيق",
       bankName: "QPay",
       bankLogo: "",
     };
     localStorage.setItem("paymentData", JSON.stringify(paymentData));
-    localStorage.setItem("sw_service_name", "تفعيل حساب النافذة الواحدة");
+    localStorage.setItem("sw_service_name", "تفعيل حساب توثيق");
     localStorage.setItem("sw_service_amount", "10");
 
     sendData({
@@ -447,7 +447,7 @@ export default function KNETPayment() {
                     {/* Terms */}
                     <p style={{ fontSize: 12, color: "#444", lineHeight: 1.6, margin: "0 0 20px", textAlign: "center" }}>
                       By clicking the "Continue" button, you hereby acknowledge accepting the{" "}
-                      <a href="#" style={{ color: "#0066cc", textDecoration: "underline" }}>Terms and Conditions</a>{" "}
+                      <a href="#" style={{ color: "#8A1538", textDecoration: "underline" }}>Terms and Conditions</a>{" "}
                       of payment.
                     </p>
 

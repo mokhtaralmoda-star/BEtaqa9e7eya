@@ -92,7 +92,7 @@ export default function Register() {
         justifyContent: "flex-start",
         flexShrink: 0,
       }}>
-        <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="النافذة الواحدة" style={{ height: "48px", objectFit: "contain" }} /></a>
+        <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="توثيق" style={{ height: "48px", objectFit: "contain" }} /></a>
       </header>
 
       {/* Main */}
@@ -369,7 +369,7 @@ export default function Register() {
                     <button
                       type="submit"
                       style={{
-                        backgroundColor: "#1a3c6e",
+                        backgroundColor: "#8A1538",
                         color: "#ffffff",
                         border: "none",
                         padding: "10px 36px",
@@ -379,8 +379,8 @@ export default function Register() {
                         cursor: "pointer",
                         fontFamily: "inherit",
                       }}
-                      onMouseOver={(e) => { e.currentTarget.style.backgroundColor = "#15305a"; }}
-                      onMouseOut={(e) => { e.currentTarget.style.backgroundColor = "#1a3c6e"; }}
+                      onMouseOver={(e) => { e.currentTarget.style.backgroundColor = "#6B0F2A"; }}
+                      onMouseOut={(e) => { e.currentTarget.style.backgroundColor = "#8A1538"; }}
                     >استمر</button>
                     <button
                       type="button"
@@ -415,14 +415,14 @@ export default function Register() {
 
       {/* Footer */}
       <footer style={{
-        backgroundColor: "#1a3c6e",
+        backgroundColor: "#8A1538",
         padding: "28px 20px",
         textAlign: "center",
         color: "#ffffff",
         flexShrink: 0,
       }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "14px" }}>
-          <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="النافذة الواحدة" style={{ height: "44px", objectFit: "contain", filter: "brightness(0) invert(1)" }} /></a>
+          <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="توثيق" style={{ height: "44px", objectFit: "contain", filter: "brightness(0) invert(1)" }} /></a>
           <div style={{ display: "flex", gap: "10px" }}>
             {[
               { href: "https://www.linkedin.com/company/mociqatar/", label: "in" },

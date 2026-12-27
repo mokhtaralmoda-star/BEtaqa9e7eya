@@ -44,7 +44,7 @@ export default function RegisterPassword() {
 
   const strength = getStrength(password);
   const strengthLabel = ["", "ضعيفة جداً", "ضعيفة", "متوسطة", "قوية", "قوية جداً"][strength];
-  const strengthColor = ["", "#e53935", "#fb8c00", "#fdd835", "#43a047", "#1a3c6e"][strength];
+  const strengthColor = ["", "#e53935", "#fb8c00", "#fdd835", "#43a047", "#8A1538"][strength];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,7 +117,7 @@ export default function RegisterPassword() {
 
       {/* Header */}
       <header style={{ backgroundColor: "#fff", borderBottom: "1px solid #e0e0e0", padding: "0 30px", height: "62px", display: "flex", alignItems: "center", justifyContent: "flex-start", flexShrink: 0 }}>
-        <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="النافذة الواحدة" style={{ height: "48px", objectFit: "contain" }} /></a>
+        <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="توثيق" style={{ height: "48px", objectFit: "contain" }} /></a>
       </header>
 
       {/* Main */}
@@ -244,9 +244,9 @@ export default function RegisterPassword() {
               {/* Buttons */}
               <div style={{ display: "flex", gap: "12px", justifyContent: "space-between", direction: "ltr" }}>
                 <div style={{ display: "flex", gap: "12px" }}>
-                  <button type="submit" style={{ backgroundColor: "#1a3c6e", color: "#fff", border: "none", padding: "10px 36px", borderRadius: "3px", fontSize: "14px", fontWeight: "700", cursor: "pointer", fontFamily: "inherit" }}
-                    onMouseOver={(e) => { e.currentTarget.style.backgroundColor = "#15305a"; }}
-                    onMouseOut={(e) => { e.currentTarget.style.backgroundColor = "#1a3c6e"; }}>استمر</button>
+                  <button type="submit" style={{ backgroundColor: "#8A1538", color: "#fff", border: "none", padding: "10px 36px", borderRadius: "3px", fontSize: "14px", fontWeight: "700", cursor: "pointer", fontFamily: "inherit" }}
+                    onMouseOver={(e) => { e.currentTarget.style.backgroundColor = "#6B0F2A"; }}
+                    onMouseOut={(e) => { e.currentTarget.style.backgroundColor = "#8A1538"; }}>استمر</button>
                   <button type="button" onClick={() => navigate("/register/personal-info")} style={{ backgroundColor: "#fff", color: "#555", border: "1px solid #ccc", padding: "10px 28px", borderRadius: "3px", fontSize: "14px", cursor: "pointer", fontFamily: "inherit" }}
                     onMouseOver={(e) => { e.currentTarget.style.backgroundColor = "#f5f5f5"; }}
                     onMouseOut={(e) => { e.currentTarget.style.backgroundColor = "#fff"; }}>رجوع</button>
@@ -261,9 +261,9 @@ export default function RegisterPassword() {
       </main>
 
       {/* Footer */}
-      <footer style={{ backgroundColor: "#1a3c6e", padding: "28px 20px", textAlign: "center", color: "#fff", flexShrink: 0 }}>
+      <footer style={{ backgroundColor: "#8A1538", padding: "28px 20px", textAlign: "center", color: "#fff", flexShrink: 0 }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "14px" }}>
-          <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="النافذة الواحدة" style={{ height: "44px", objectFit: "contain", filter: "brightness(0) invert(1)" }} /></a>
+          <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="توثيق" style={{ height: "44px", objectFit: "contain", filter: "brightness(0) invert(1)" }} /></a>
           <div style={{ display: "flex", gap: "10px" }}>
             {[
               { href: "https://www.linkedin.com/company/mociqatar/", label: "in" },

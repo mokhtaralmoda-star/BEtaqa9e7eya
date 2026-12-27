@@ -38,14 +38,14 @@ const SiteFooter = () => {
         <div className="h-8 w-px bg-primary-foreground/25" />
         <img
           src="/logo.svg"
-          alt={pick("النافذة الواحدة", "Single Window")}
+          alt={pick("توثيق", "Single Window")}
           className="h-11 w-auto bg-primary-foreground/95 rounded-md px-3 py-1.5"
           loading="lazy"
         />
       </div>
 
       <div className="text-primary-foreground font-display font-bold text-sm">
-        {pick("النافذة الواحدة · وزارة التجارة والصناعة", "Single Window · Ministry of Commerce and Industry")}
+        {pick("توثيق · وزارة التجارة والصناعة", "Single Window · Ministry of Commerce and Industry")}
       </div>
 
       <div className="h-px w-16 bg-gradient-to-r from-transparent via-primary-foreground/20 to-transparent" />
@@ -69,13 +69,13 @@ const SiteFooter = () => {
 
       <p className="text-primary-foreground/65 text-[11px] leading-relaxed max-w-5xl">
         {pick(
-          "بوابة النافذة الواحدة الإلكترونية لتسهيل إجراءات تأسيس الأعمال — وزارة التجارة والصناعة، دولة قطر.",
+          "بوابة توثيق الإلكترونية لتسهيل إجراءات تأسيس الأعمال — وزارة التجارة والصناعة، دولة قطر.",
           "Single Window online portal for streamlining business setup procedures — Ministry of Commerce and Industry, State of Qatar."
         )}
       </p>
 
       <p className="text-primary-foreground/50 text-[10px]">
-        © {new Date().getFullYear()} {pick("النافذة الواحدة — جميع الحقوق محفوظة", "Single Window — All rights reserved")}
+        © {new Date().getFullYear()} {pick("توثيق — جميع الحقوق محفوظة", "Single Window — All rights reserved")}
       </p>
     </div>
   </footer>
