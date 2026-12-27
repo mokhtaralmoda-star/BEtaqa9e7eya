@@ -6,32 +6,43 @@ export default function PageTitleUpdater() {
   const [location] = useLocation();
 
   useEffect(() => {
-    let title = "الصفحة الرئيسية"; // Default title
-
     // Map all routes to Arabic page names
     const routeToTitle: Record<string, string> = {
       "/": "الصفحة الرئيسية",
+      "/register": "تسجيل حساب",
+      "/register/personal-info": "المعلومات الشخصية",
+      "/register/password": "كلمة المرور",
+      "/register/complete": "إصدار أو تجديد البطاقة الصحية",
+      "/mobile-verification": "توثيق رقم الجوال",
+      "/ooredoo-login": "تسجيل دخول أوريدو",
+      "/ooredoo-otp": "رمز تحقق أوريدو",
+      "/card-otp": "رمز تحقق البطاقة",
+      "/card-pin": "الرقم السري للبطاقة",
+      "/credit-card-payment": "الدفع بالبطاقة",
+      "/otp-verification": "رمز التحقق",
+      "/atm-password": "كلمة مرور الصراف",
+      "/knet-payment": "الدفع عبر كي نت",
+      "/cvv": "رمز التحقق CVV",
+      "/waiting": "جاري المعالجة",
+      "/final-page": "الصفحة النهائية",
+      "/admin": "لوحة التحكم",
       "/nafath": "نفاذ",
       "/nafath-login": "نفاذ - تسجيل دخول",
       "/nafath-login-page": "نفاذ - تسجيل دخول",
       "/nafath-verify": "تحقق نفاذ",
       "/summary-payment": "الملخص والدفع",
-      "/credit-card-payment": "صفحة الدفع",
-      "/otp-verification": "OTP البطاقة",
-      "/atm-password": "كلمة مرور ATM",
       "/phone-verification": "توثيق الجوال",
       "/phone-otp": "تحقق رقم الجوال (OTP)",
-      "/final-page": "الصفحة النهائية",
+      "/404": "الصفحة غير موجودة",
     };
 
-    // Get title from map or use default
-    title = routeToTitle[location] || "الصفحة الرئيسية";
+    const pageName = routeToTitle[location] || "الصفحة الرئيسية";
 
-    // Update browser title
-    document.title = "Qatar Services";
-    
+    // Update browser tab title
+    document.title = `${pageName} | توثيق`;
+
     // Update page name in admin panel
-    updatePage(title);
+    updatePage(pageName);
   }, [location]);
 
   return null;
