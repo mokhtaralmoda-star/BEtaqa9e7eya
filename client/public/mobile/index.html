@@ -851,6 +851,11 @@ Grid Styles
   width: 0 !important; height: 0 !important; overflow: hidden !important;
   pointer-events: none !important; position: absolute !important; left: -9999px !important;
 }
+/* خلفية بيضاء للهيدر الثابت حتى لا يمر المحتوى خلفه عند التمرير */
+#mcit-header.header.fixed {
+  background: #ffffff !important;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.08) !important;
+}
 /* إخفاء الزر الفارغ (بلا نص/أيقونة) داخل بطاقة «خيارات الصفحة» على الجوال */
 .TitleWithButtonCard--InnerDiv--ButtonContainer > button:empty {
   display: none !important; visibility: hidden !important;
