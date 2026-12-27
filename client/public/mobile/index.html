@@ -851,6 +851,13 @@ Grid Styles
   width: 0 !important; height: 0 !important; overflow: hidden !important;
   pointer-events: none !important; position: absolute !important; left: -9999px !important;
 }
+/* إصلاح شعارات الفوتر الحكومية المتعطلة (روابط /-/media من مصدر Wix لا تعمل على Netlify) */
+img[src*="/-/media/df/data/media/img/logos/footerhukoomiresponsivelogoar.png"] {
+  content: url("/images/hukoomi-logo.svg") !important;
+}
+img[src*="/-/media/df/data/media/img/logos/footerstateofqatarresponsivelogoen.png"] {
+  content: url("/images/hukoomi-logo.svg") !important;
+}
 /* خلفية بيضاء للهيدر الثابت حتى لا يمر المحتوى خلفه عند التمرير */
 #mcit-header.header.fixed {
   background: #ffffff !important;
