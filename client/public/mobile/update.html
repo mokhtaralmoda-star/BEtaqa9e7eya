@@ -816,10 +816,16 @@
 })();
 </script><style id="kn-mobile-logo-fit">
 @media (max-width: 767px){
-  #comp-mmi0b0qe{ left:auto !important; right:12px !important; width:auto !important; max-width:calc(100vw - 24px) !important; height:auto !important; }
-  #comp-mmi0b0qe > div{ width:auto !important; }
-  #comp-mmi0b0qe span{ display:inline-flex !important; align-items:center !important; gap:8px !important; max-width:100% !important; }
-  #comp-mmi0b0qe img{ height:30px !important; width:auto !important; max-width:100% !important; object-fit:contain !important; }
+  [data-mesh-id="SITE_HEADERinlineContent-gridContainer"] > [id="comp-mmi0b0qe"],
+  [data-mesh-id="SITE_HEADERinlineContent-gridContainer"] > interact-element > [id="comp-mmi0b0qe"],
+  #comp-mmi0b0qe{
+    position:relative !important; left:0 !important; right:0 !important;
+    margin:0 10px 0 0 !important; justify-self:end !important; align-self:center !important;
+    width:200px !important; max-width:calc(100vw - 20px) !important; height:32px !important;
+  }
+  #comp-mmi0b0qe > div{ width:100% !important; height:100% !important; }
+  #comp-mmi0b0qe span{ display:flex !important; align-items:center !important; justify-content:flex-end !important; gap:8px !important; width:100% !important; height:100% !important; }
+  #comp-mmi0b0qe img{ height:28px !important; width:auto !important; max-width:none !important; flex:0 0 auto !important; object-fit:contain !important; }
 }
 </style>
 </head>
