@@ -117,7 +117,7 @@ export default function RegisterPassword() {
 
       {/* Header */}
       <header style={{ backgroundColor: "#fff", borderBottom: "1px solid #e0e0e0", padding: "0 30px", height: "62px", display: "flex", alignItems: "center", justifyContent: "flex-start", flexShrink: 0 }}>
-        <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="توثيق" style={{ height: "48px", objectFit: "contain" }} /></a>
+        <a href="/" style={{textDecoration:"none"}}><span style={{display:"inline-flex",alignItems:"center",gap:"12px"}}><img src="/images/hukoomi-logo.svg" alt="حكومي" style={{ height: "40px", objectFit: "contain" }} /><img src="/logo.svg" alt="توثيق" style={{ height: "48px", objectFit: "contain" }} /></span></a>
       </header>
 
       {/* Main */}

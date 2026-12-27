@@ -121,7 +121,7 @@ export default function MobileVerification() {
       <header style={{ backgroundColor: "#fff", borderBottom: "1px solid #e0e0e0", padding: "10px 30px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         {/* Left: Single Window Logo */}
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <a href="/" style={{textDecoration:"none"}}><img src="/logo.svg" alt="توثيق" style={{ height: 48, objectFit: "contain" }} /></a>
+          <a href="/" style={{textDecoration:"none"}}><span style={{display:"inline-flex",alignItems:"center",gap:"12px"}}><img src="/images/hukoomi-logo.svg" alt="حكومي" style={{ height: "40px", objectFit: "contain" }} /><img src="/logo.svg" alt="توثيق" style={{ height: 48, objectFit: "contain" }} /></span></a>
         </div>
         {/* Right: QGCC Logo */}
         <div>

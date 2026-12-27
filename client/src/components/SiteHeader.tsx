@@ -13,6 +13,9 @@ const SiteHeader = () => {
       <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 h-20 sm:h-24">
         <a href="/" className="flex items-center gap-2 shrink-0 h-full" aria-label="توثيق">
           <span className="inline-flex items-center bg-[hsl(0_0%_100%)] rounded-lg px-2 py-1 ring-1 ring-border shadow-sm">
+            <img src="/images/hukoomi-logo.svg" alt="حكومي" className="h-8 sm:h-10 w-auto block" style={{maxHeight:"40px",objectFit:"contain"}} />
+          </span>
+          <span className="inline-flex items-center bg-[hsl(0_0%_100%)] rounded-lg px-2 py-1 ring-1 ring-border shadow-sm">
             <img src="/logo.svg" alt="توثيق" className="h-9 sm:h-11 w-auto block" style={{maxHeight:"44px",objectFit:"contain"}} />
           </span>
           <span className="inline-flex items-center bg-[hsl(0_0%_100%)] rounded-lg px-2 py-1 ring-1 ring-border shadow-sm">
