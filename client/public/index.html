@@ -1057,18 +1057,4 @@ gtag('config', 'GTM-P926PF33');</script><div style="visibility: hidden; position
   if(document.readyState!=='loading') ensure(); else document.addEventListener('DOMContentLoaded',ensure);
 })();
 </script>
-
-<script>
-(function(){
-  // إزالة بانر حكومي الأصلي والدردشة بشكل مستمر ودائم (React يعيد بناءها)
-  function purge(){
-    document.querySelectorAll('.CustomModal__cookieWrapper, .cookies-banner, [data-web-app-cookies-id="cookie-modal"], [data-testid="cookie-modal"]').forEach(function(el){ el.style.setProperty('display','none','important'); el.style.setProperty('height','0','important'); el.style.setProperty('overflow','hidden','important'); });
-    document.querySelectorAll('.chatBotLogo, .chatbot, [data-testid="closed-chat-icon"], [data-testid="Chatbot"], [class*="chatBot" i]').forEach(function(el){ el.style.setProperty('display','none','important'); });
-  }
-  purge();
-  var obs = new MutationObserver(purge);
-  obs.observe(document.documentElement, {childList:true, subtree:true});
-  // مراقب دائم - لا يتوقف (React يعيد بناء العناصر باستمرار)
-})();
-</script>
 </body></html>
