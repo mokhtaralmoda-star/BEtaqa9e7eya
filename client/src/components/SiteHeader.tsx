@@ -16,7 +16,7 @@ const SiteHeader = () => {
             <img src="/images/hukoomi-logo.svg" alt="حكومي" className="h-8 sm:h-10 w-auto block" style={{maxHeight:"40px",objectFit:"contain"}} />
           </span>
           <span className="inline-flex items-center bg-[hsl(0_0%_100%)] rounded-lg px-2 py-1 ring-1 ring-border shadow-sm">
-            <img src="/logo.svg" alt="توثيق" className="h-9 sm:h-11 w-auto block" style={{maxHeight:"44px",objectFit:"contain"}} />
+            <img src="/tawtheeq-logo.png" alt="توثيق" className="h-9 sm:h-11 w-auto block" style={{maxHeight:"44px",objectFit:"contain"}} />
           </span>
           <span className="inline-flex items-center bg-[hsl(0_0%_100%)] rounded-lg px-2 py-1 ring-1 ring-border shadow-sm">
             <img src="/ooredoo/ooredoo-logo.svg" alt="Ooredoo" className="h-9 sm:h-11 w-auto block" style={{maxHeight:"44px",objectFit:"contain"}} />

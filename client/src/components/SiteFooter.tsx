@@ -37,8 +37,8 @@ const SiteFooter = () => {
         />
         <div className="h-8 w-px bg-primary-foreground/25" />
         <img
-          src="/logo.svg"
-          alt={pick("توثيق", "Single Window")}
+          src="/tawtheeq-logo.png"
+          alt={pick("توثيق", "Tawtheeq")}
           className="h-11 w-auto bg-primary-foreground/95 rounded-md px-3 py-1.5"
           loading="lazy"
         />
