@@ -990,8 +990,20 @@ div[class*="CustomModal"][class*="cookie"], div[class*="cookie"][class*="banner"
     (document.head || document.documentElement).appendChild(st);
   }
 
+  var GRID_HTML = '<div class="flex flex-col gap-1"><p dir="rtl" class="typography typography--body typography--align-left ServiceDescHeroBanner-container--grid-title !block">\u0646\u0648\u0639 \u0627\u0644\u062e\u062f\u0645\u0629</p><p dir="rtl" class="typography typography--body typography--align-left ServiceDescHeroBanner-container--grid--subtitle whitespace-pre-line text-labelBase lg:text-LabelSm !block">\u062e\u062f\u0645\u0629 \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629</p></div>'
+    + '<div class="flex flex-col gap-1"><p dir="rtl" class="typography typography--body typography--align-left ServiceDescHeroBanner-container--grid-title !block">\u0645\u062f\u0629 \u062a\u0642\u062f\u064a\u0645 \u0627\u0644\u0637\u0644\u0628</p><p dir="rtl" class="typography typography--body typography--align-left ServiceDescHeroBanner-container--grid--subtitle whitespace-pre-line text-labelBase lg:text-LabelSm !block">2 \u062f\u0642\u064a\u0642\u0629</p></div>'
+    + '<div class="flex flex-col gap-1"><p dir="rtl" class="typography typography--body typography--align-left ServiceDescHeroBanner-container--grid-title !block">\u0627\u0644\u0631\u0633\u0648\u0645</p><p dir="rtl" class="typography typography--body typography--align-left ServiceDescHeroBanner-container--grid--subtitle whitespace-pre-line text-labelBase lg:text-LabelSm !block">\u0642\u0637\u0631\u064a: 50 \u0631.\u0642 \u0645\u0642\u064a\u0645 \u063a\u064a\u0631 \u062e\u0644\u064a\u062c\u064a: 100 \u0631.\u0642</p></div>';
+
+  function ensureGrid(){
+    var gv = document.querySelector('.ServiceDescHeroBanner-container--grid-grid-view');
+    if (!gv) return;
+    if (gv.querySelectorAll('.ServiceDescHeroBanner-container--grid-title').length >= 3) return;
+    gv.innerHTML = GRID_HTML;
+  }
+
   function ensure(){
     ensureStyle();
+    ensureGrid();
     var groups = document.querySelectorAll('.ServiceDescHeroBanner-container--ButtonGroup');
     if (!groups.length) return;
     groups.forEach(function(g){
