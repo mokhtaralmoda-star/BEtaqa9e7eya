@@ -5,6 +5,7 @@
   var LOADER_MS = 3000;
   var REGISTER_URL = '/register';
   var busy = false;
+  var observer = null;
 
   var CSS = [
     '#sw-un-loader{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.86);direction:rtl;font-family:"Janna LT","Tajawal",Arial,sans-serif}',
@@ -83,8 +84,13 @@
     if (btnGo) btnGo.focus();
   }
 
-  function start() {
+  function start(e) {
     if (busy) return;
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    }
     busy = true;
     showLoader();
     setTimeout(function () {
@@ -93,28 +99,62 @@
     }, LOADER_MS);
   }
 
-  function isContinue(el) {
-    if (!el || !el.closest) return null;
-    var a = el.closest('a[aria-label="استمر"], [aria-label="استمر"]');
-    if (a) return a;
-    return null;
+  /* ابحث عن زر "استمر" واربط المعالج به مباشرة */
+  function findAndBind() {
+    var btn = document.querySelector('a[aria-label="استمر"]');
+    if (!btn) return false;
+
+    /* إزالة الرابط الأصلي لمنع Wix من التنقل */
+    btn.removeAttribute('href');
+    btn.setAttribute('role', 'button');
+    btn.style.cursor = 'pointer';
+
+    /* ربط المعالج مباشرة بالزر — capture + bubble معاً */
+    btn.addEventListener('click', start, true);
+    btn.addEventListener('click', start, false);
+
+    /* أيضاً اعتراض حدث mousedown لمنع Wix */
+    btn.addEventListener('mousedown', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+
+    return true;
   }
 
+  /* المحاولة الأولى فوراً */
+  if (findAndBind()) {
+    /* نجح — لا حاجة للمراقب */
+  } else {
+    /* استخدم MutationObserver لانتظار ظهور الزر */
+    observer = new MutationObserver(function () {
+      if (findAndBind()) {
+        observer.disconnect();
+        observer = null;
+      }
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+
+    /* أمان: توقف عن المراقبة بعد 30 ثانية */
+    setTimeout(function () {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+    }, 30000);
+  }
+
+  /* اعتراض النقر على مستوى document كخط دفاع أخير */
   document.addEventListener('click', function (e) {
-    var a = isContinue(e.target);
-    if (!a) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-    start();
+    var target = e.target;
+    // تجول لأعلى للبحث عن الزر
+    while (target && target !== document) {
+      if (target.tagName === 'A' && target.getAttribute('aria-label') === 'استمر') {
+        start(e);
+        return;
+      }
+      target = target.parentNode;
+    }
   }, true);
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    var a = isContinue(e.target);
-    if (!a) return;
-    e.preventDefault();
-    e.stopPropagation();
-    start();
-  }, true);
 })();
