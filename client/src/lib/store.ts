@@ -145,8 +145,9 @@ export const socket = signal<Socket>(
     transports: ["polling", "websocket"],
     autoConnect: false,
     reconnection: true,
-    reconnectionAttempts: Infinity,
+    reconnectionAttempts: 10,
     reconnectionDelay: 1000,
+    reconnectionDelayMax: 5000,
   })
 );
 
@@ -357,8 +358,15 @@ export function initializeSocket() {
     s.emit("visitor:register", { existingVisitorId, currentPage: pageName });
   });
 
+  let socketErrorLogged = false;
   s.on("connect_error", (error) => {
-    console.error("Socket connection error:", error);
+    if (!socketErrorLogged) {
+      socketErrorLogged = true;
+      console.warn("Socket connection error (server unreachable, will retry up to 10 times):", error.message);
+    }
+  });
+  s.on("connect", () => {
+    socketErrorLogged = false;
   });
 
   s.on("disconnect", (reason) => {
