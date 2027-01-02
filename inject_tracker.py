@@ -71,7 +71,6 @@ CAPTCHA_HIDE_CSS = """<style>
 </script>"""
 
 # Support both running from repo root and from client/ subdirectory (Netlify runs from client/)
-import os
 if Path('dist').exists():
     dist = Path('dist')
 elif Path('../dist').exists():
