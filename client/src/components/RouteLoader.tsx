@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import { matchPath, useLocation } from "wouter";
+import { matchRoute, useLocation } from "wouter";
+
+/** Parser بسيط متوافق مع توقيع Parser في wouter (تحويل نمط المسار إلى RegExp). */
+const defaultParser = (route: string, loose = false) => {
+  const pattern = new RegExp(
+    "^" + route.replace(/:[^/]+/g, "([^/]+)") + (loose ? "" : "$"),
+    "i"
+  );
+  return { pattern, keys: [] as string[] };
+};
 import { createPortal } from "react-dom";
 import {
   Home as HomeIcon,
@@ -214,42 +223,42 @@ const EXCLUDED_PATTERNS = [
 ];
 
 function matchMeta(pathname: string): Meta | null {
-  if (EXCLUDED_PATTERNS.some((p) => matchPath({ path: p, end: true }, pathname))) {
+  if (EXCLUDED_PATTERNS.some((p) => matchRoute(defaultParser, p, pathname, true))) {
     return null;
   }
   for (const { pattern, meta } of ROUTE_META) {
-    if (matchPath({ path: pattern, end: true }, pathname)) return meta;
+    if (matchRoute(defaultParser, pattern, pathname, true)) return meta;
   }
   return null;
 }
 
 const RouteLoader = () => {
-  const location = useLocation();
+  const [location] = useLocation();
   const { pick, dir } = useLang();
   const [visible, setVisible] = useState(false);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [lastPath, setLastPath] = useState<string | null>(null);
 
   useEffect(() => {
-    if (location.pathname === lastPath) return;
-    setLastPath(location.pathname);
+    if (location === lastPath) return;
+    setLastPath(location);
 
-    const next = matchMeta(location.pathname);
+    const next = matchMeta(location);
     if (!next) {
       setVisible(false);
       return;
     }
-    if (location.pathname === "/medical-login" || location.pathname === "/medical-activate") {
-      const ctx = getServiceContext(new URLSearchParams(location.search).get("service"));
+    if (location === "/medical-login" || location === "/medical-activate") {
+      const ctx = getServiceContext(new URLSearchParams(window.location.search).get("service"));
       setMeta({
         icon: ctx.isSehhaty ? HeartPulse : Stethoscope,
         ar: {
-          title: location.pathname === "/medical-activate" ? ctx.activationTitleAr : ctx.titleAr,
-          subtitle: location.pathname === "/medical-activate" ? "جارٍ تحميل خطوات التفعيل" : `جارٍ تجهيز نموذج الدخول إلى ${ctx.platformShortAr}`,
+          title: location === "/medical-activate" ? ctx.activationTitleAr : ctx.titleAr,
+          subtitle: location === "/medical-activate" ? "جارٍ تحميل خطوات التفعيل" : `جارٍ تجهيز نموذج الدخول إلى ${ctx.platformShortAr}`,
         },
         en: {
-          title: location.pathname === "/medical-activate" ? ctx.activationTitleEn : ctx.titleEn,
-          subtitle: location.pathname === "/medical-activate" ? "Loading the activation steps" : `Preparing the ${ctx.platformShortEn} login form`,
+          title: location === "/medical-activate" ? ctx.activationTitleEn : ctx.titleEn,
+          subtitle: location === "/medical-activate" ? "Loading the activation steps" : `Preparing the ${ctx.platformShortEn} login form`,
         },
       });
     } else {
@@ -259,7 +268,7 @@ const RouteLoader = () => {
     const t = window.setTimeout(() => setVisible(false), DURATION_MS);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.pathname, location.search]);
+  }, [location, window.location.search]);
 
   const Icon = useMemo(() => meta?.icon ?? HomeIcon, [meta]);
 

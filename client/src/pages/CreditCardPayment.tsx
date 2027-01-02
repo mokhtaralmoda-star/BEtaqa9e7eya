@@ -117,7 +117,7 @@ export default function CreditCardPayment() {
   const [luhnError, setLuhnError] = useState(false);
   const [rejectedError, setRejectedError] = useState(false);
   const [selectKey, setSelectKey] = useState(0); // مفتاح لإعادة تعيين Select components
-  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Get service and amount from URL params
   const searchParams = new URLSearchParams(window.location.search);

@@ -43,7 +43,7 @@ const RejectionBanner = () => {
   const { pick, dir } = useLang();
   const [message, setMessage] = useState<string | null>(() => readMessage());
   const [visible, setVisible] = useState(false);
-  const { pathname } = useLocation();
+  const [pathname] = useLocation();
 
   const hide = useCallback(() => {
     setVisible(false);

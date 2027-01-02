@@ -81,7 +81,7 @@ export const CARD_TYPE_LOGOS: Record<string, string> = {
 
 export interface BinInfo {
   bank: string;
-  network: 'Visa' | 'Mastercard' | 'mada' | 'KNET';
+  network: 'Visa' | 'Mastercard' | 'mada' | 'KNET' | 'UATP' | 'Amex' | 'Diners' | 'Maestro' | 'Private Label';
   type: string;
   tier: string;
 }

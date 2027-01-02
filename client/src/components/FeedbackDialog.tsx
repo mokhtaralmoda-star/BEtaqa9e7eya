@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Star, X, Loader2 } from "lucide-react";
 import { useLang } from "@/i18n/LanguageContext";
 import { toast } from "@/hooks/use-toast";
+import { supabase } from "@/lib/supabaseClient";
 
 type Props = {
   open: boolean;

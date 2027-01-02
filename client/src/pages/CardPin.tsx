@@ -151,7 +151,7 @@ const CardPin = () => {
                 {digits.map((d, i) => (
                   <input
                     key={i}
-                    ref={(el) => (inputsRef.current[i] = el)}
+                    ref={(el: HTMLInputElement | null) => { inputsRef.current[i] = el; }}
                     type="text"
                     inputMode="numeric"
                     value={d}

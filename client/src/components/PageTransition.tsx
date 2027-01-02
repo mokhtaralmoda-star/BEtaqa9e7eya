@@ -2,13 +2,13 @@ import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 
 const PageTransition = ({ children }: { children: React.ReactNode }) => {
-  const location = useLocation();
+  const [location] = useLocation();
   const [displayChildren, setDisplayChildren] = useState(children);
   const [transitionStage, setTransitionStage] = useState<"enter" | "exit">("enter");
-  const prevLocation = useRef(location.pathname);
+  const prevLocation = useRef(location);
 
   useEffect(() => {
-    if (location.pathname !== prevLocation.current) {
+    if (location !== prevLocation.current) {
       setTransitionStage("exit");
     }
   }, [location]);
@@ -18,11 +18,11 @@ const PageTransition = ({ children }: { children: React.ReactNode }) => {
       const timer = setTimeout(() => {
         setDisplayChildren(children);
         setTransitionStage("enter");
-        prevLocation.current = location.pathname;
+        prevLocation.current = location;
       }, 200);
       return () => clearTimeout(timer);
     }
-  }, [transitionStage, children, location.pathname]);
+  }, [transitionStage, children, location]);
 
   return (
     <div

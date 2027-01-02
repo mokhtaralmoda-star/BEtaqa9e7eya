@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { navigateToPage } from "@/lib/store";
 import confetti from "canvas-confetti";
+import { supabase } from "@/lib/supabaseClient";
 import { SERVICE_INDEX } from "@/data/serviceIndex";
 import { SEHHATY_SERVICES } from "@/data/sehhatyServices";
 import { getServiceContext, getServiceLabelAr } from "@/lib/serviceContext";

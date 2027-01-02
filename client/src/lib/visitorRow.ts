@@ -12,6 +12,8 @@
  * Returns { id } when the update succeeds, or null when the row is gone
  * (caller should fall back to an insert).
  */
+import { supabase } from "@/lib/supabaseClient";
+
 export async function updateVisitorRow(
   existingId: string,
   payload: Record<string, unknown>,
